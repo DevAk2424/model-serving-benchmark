@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="640" viewBox="0 0 860 640" role="img" font-family="Helvetica, Arial, sans-serif">
+  <title>Model serving architecture — FastAPI, backend contract, Transformers and vLLM backends, Qwen2.5-0.5B-Instruct</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7c8d"/>
+    </marker>
+  </defs>
+
+  <style>
+    .box { fill: #f4f6f8; stroke: #6b7c8d; stroke-width: 1.5; }
+    .box-dash { fill: #f4f6f8; stroke: #6b7c8d; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .accent { fill: #eaf1f7; stroke: #3b6ea5; stroke-width: 1.5; }
+    .edge { fill: none; stroke: #6b7c8d; stroke-width: 1.5; }
+    .title { font-size: 15px; font-weight: bold; fill: #2d3748; }
+    .box-title { font-size: 13px; font-weight: bold; fill: #2d3748; }
+    .box-sub { font-size: 11px; fill: #5a6b7a; }
+    .box-sub-sm { font-size: 10px; fill: #5a6b7a; }
+    .edge-label { font-size: 11px; fill: #5a6b7a; }
+    .foot { font-size: 11px; fill: #5a6b7a; }
+  </style>
+
+  <text class="title" x="40" y="30">Model serving — FastAPI, one backend contract, two engines</text>
+
+  <!-- Boxes -->
+  <rect class="box" x="280" y="56" width="300" height="48" rx="2"/>
+  <text class="box-title" x="430" y="76" text-anchor="middle">Clients</text>
+  <text class="box-sub" x="430" y="93" text-anchor="middle">bench.py · curl · any HTTP client</text>
+
+  <rect class="box" x="640" y="56" width="180" height="56" rx="2"/>
+  <text class="box-title" x="730" y="78" text-anchor="middle">results/*.json</text>
+  <text class="box-sub-sm" x="730" y="95" text-anchor="middle">latency · req/s · tokens/s</text>
+
+  <rect class="box" x="280" y="136" width="300" height="64" rx="2"/>
+  <text class="box-title" x="430" y="158" text-anchor="middle">FastAPI server (app/server.py)</text>
+  <text class="box-sub" x="430" y="175" text-anchor="middle">POST /generate · GET /health · GET /info</text>
+  <text class="box-sub" x="430" y="189" text-anchor="middle">:8000 · uvicorn</text>
+
+  <rect class="box" x="280" y="232" width="300" height="56" rx="2"/>
+  <text class="box-title" x="430" y="254" text-anchor="middle">Backend contract (app/backends.py)</text>
+  <text class="box-sub-sm" x="430" y="271" text-anchor="middle">(text, prompt_tokens, completion_tokens, seconds)</text>
+
+  <rect class="accent" x="40" y="320" width="370" height="72" rx="2"/>
+  <text class="box-title" x="225" y="342" text-anchor="middle">Transformers backend</text>
+  <text class="box-sub" x="225" y="359" text-anchor="middle">Hugging Face generate() · chat-template aware</text>
+  <text class="box-sub" x="225" y="373" text-anchor="middle">CPU or GPU — runs in this sandbox</text>
+
+  <rect class="box-dash" x="450" y="320" width="370" height="72" rx="2"/>
+  <text class="box-title" x="635" y="342" text-anchor="middle">vLLM backend</text>
+  <text class="box-sub" x="635" y="359" text-anchor="middle">offline engine · paged attention · continuous batching</text>
+  <text class="box-sub" x="635" y="373" text-anchor="middle">GPU only — implemented, not run in sandbox</text>
+
+  <rect class="box" x="280" y="424" width="300" height="56" rx="2"/>
+  <text class="box-title" x="430" y="446" text-anchor="middle">Qwen2.5-0.5B-Instruct</text>
+  <text class="box-sub" x="430" y="463" text-anchor="middle">~0.5B params · float32 · chat template</text>
+
+  <rect class="box-dash" x="450" y="512" width="370" height="56" rx="2"/>
+  <text class="box-title" x="635" y="534" text-anchor="middle">docker-compose.yml — GPU path</text>
+  <text class="box-sub" x="635" y="551" text-anchor="middle">BACKEND=vllm · 1 GPU reserved</text>
+
+  <!-- Edges -->
+  <path class="edge" d="M430,104 V136" marker-end="url(#arrow)"/>
+  <path class="edge" d="M430,200 V232" marker-end="url(#arrow)"/>
+  <path class="edge" d="M580,80 H640" marker-end="url(#arrow)"/>
+  <path class="edge" d="M430,288 V304"/>
+  <path class="edge" d="M225,304 H635"/>
+  <path class="edge" d="M225,304 V320" marker-end="url(#arrow)"/>
+  <path class="edge" d="M635,304 V320" marker-end="url(#arrow)"/>
+  <path class="edge" d="M225,392 V408 H350 V424" marker-end="url(#arrow)"/>
+  <path class="edge" d="M635,392 V408 H510 V424" marker-end="url(#arrow)"/>
+  <path class="edge" d="M760,512 V392" marker-end="url(#arrow)"/>
+
+  <!-- Edge labels -->
+  <text class="edge-label" x="436" y="124">HTTP</text>
+  <text class="edge-label" x="436" y="220">generate()</text>
+  <text class="edge-label" x="610" y="48" text-anchor="middle">writes JSON</text>
+  <text class="edge-label" x="320" y="296" text-anchor="middle">BACKEND=transformers</text>
+  <text class="edge-label" x="540" y="296" text-anchor="middle">BACKEND=vllm</text>
+  <text class="edge-label" x="754" y="455" text-anchor="end">runs vLLM on a GPU host</text>
+
+  <text class="foot" x="40" y="600">Sandbox profile: Transformers on CPU only — headline run (20 requests, concurrency 4): latency p50 24.2 s, 5.3 tokens/s.</text>
+  <text class="foot" x="40" y="618">vLLM backend is implemented but never ran here (no GPU in this sandbox); the GPU path is Docker Compose on a GPU host.</text>
+</svg>

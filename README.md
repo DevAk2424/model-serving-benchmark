@@ -9,16 +9,7 @@ engine choice, API design, and honest, reproducible numbers.
 
 ## Architecture
 
-```
-client / bench.py ──HTTP──> FastAPI (app/server.py)
-                                │  POST /generate   GET /health  GET /info
-                                ▼
-                        Backend (app/backends.py)
-                           ┌──────────────┬──────────────┐
-                           │ Transformers │    vLLM      │
-                           │ CPU or GPU   │  GPU only    │
-                           └──────────────┴──────────────┘
-```
+![Model serving architecture](docs/architecture/serving.svg)
 
 * **Transformers backend** — Hugging Face `generate()`, chat-template
   aware. Runs on CPU and GPU. This is the backend that actually runs in
