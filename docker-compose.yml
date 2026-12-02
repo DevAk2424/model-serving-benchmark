@@ -1,0 +1,28 @@
+# GPU path: vLLM + FastAPI, one NVIDIA GPU reserved.
+# Run:  docker compose up --build
+# Bench: python bench.py --url http://localhost:8000
+# Requires the NVIDIA Container Toolkit on the host.
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_ID: ${MODEL_ID:-Qwen/Qwen2.5-0.5B-Instruct}
+      BACKEND: ${BACKEND:-vllm}
+      MAX_NEW_TOKENS: ${MAX_NEW_TOKENS:-64}
+    volumes:
+      # Persist downloaded weights between rebuilds.
+      - hf-cache:/app/.hf_cache
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  hf-cache:

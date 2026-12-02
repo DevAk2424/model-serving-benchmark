@@ -1,0 +1,30 @@
+{
+  "server": {
+    "status": "ok",
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "backend": "transformers",
+    "device": "cpu",
+    "uptime_seconds": 60.4
+  },
+  "config": {
+    "url": "http://localhost:8000",
+    "requests": 20,
+    "concurrency": 4,
+    "max_new_tokens": 32,
+    "prompt": "Explain what a GPU does in one sentence."
+  },
+  "completed_requests": 20,
+  "errors": 0,
+  "wall_seconds": 119.55,
+  "latency_ms": {
+    "p50": 23785.5,
+    "p95": 24521.7,
+    "p99": 24739.4,
+    "mean": 23825.0
+  },
+  "requests_per_second": 0.17,
+  "tokens_per_second": 5.35,
+  "mean_server_tokens_per_second": 1.34,
+  "total_completion_tokens": 640,
+  "sample_output": "A GPU (Graphics Processing Unit) is a specialized computer processing unit designed to handle complex mathematical and scientific computations, allowing for faster rendering of graphics and other visual effects"
+}

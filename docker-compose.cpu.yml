@@ -1,0 +1,20 @@
+# CPU smoke-test path (what the sandbox actually runs).
+# Run:  docker compose -f docker-compose.cpu.yml up --build
+# Bench: python bench.py --url http://localhost:8000
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: cpu
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_ID: ${MODEL_ID:-Qwen/Qwen2.5-0.5B-Instruct}
+      BACKEND: transformers
+      MAX_NEW_TOKENS: ${MAX_NEW_TOKENS:-64}
+    volumes:
+      - hf-cache:/app/.hf_cache
+
+volumes:
+  hf-cache:

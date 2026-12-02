@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+# Model cache (downloaded weights are large; re-download or mount a cache)
+models/
+.hf_cache/
+# Bench outputs are committed deliberately in results/, ignore temp files
+results/*.tmp
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

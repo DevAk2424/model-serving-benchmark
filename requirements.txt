@@ -1,0 +1,17 @@
+# Core API + serving stack — versions as verified in the sandbox venv
+# (Python 3.12, CPU-only torch). The GPU image pins torch from the
+# CUDA index instead; see Dockerfile.
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+httpx==0.29.0
+numpy==2.5.5
+pydantic==2.14.4
+
+# Inference (CPU wheels come from the PyTorch CPU index; see README)
+torch==2.5.1+cpu
+transformers==4.46.3
+accelerate==1.15.0
+tokenizers==0.20.3
+
+# GPU serving backend (optional, GPU hosts only — NOT installed in this sandbox)
+# vllm==0.6.4
